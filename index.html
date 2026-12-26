@@ -33,12 +33,50 @@ input,textarea{width:100%;background:#0d101c;border:1px solid #ffffff26;border-r
 footer{border-top:1px solid #ffffff1a;margin-top:80px;padding:38px 0;text-align:center;color:#9aa3b2;position:relative}
 footer a{margin:0 10px;line-height:2.2}footer a:hover{color:#ff7a1a}
 @media(max-width:640px){.badge-stage{height:300px}.idcard{width:165px}section{padding-top:96px}}
+
+/* responsive fix Dec27 */
+nav{max-width:min(1180px,96vw);overflow:visible}
+nav .links{display:flex;gap:4px;align-items:center}
+#burger{display:none;background:linear-gradient(135deg,#ff6a00,#ffb347);color:#fff;border:0;border-radius:999px;width:42px;height:38px;font-size:19px;cursor:pointer}
+.hero{padding-top:96px}
+.badge-stage{height:408px;margin-top:6px}
+.lanyard{top:-96px}
+.strap{height:118px}
+.idcard{width:205px}
+.idcard img{height:168px}
+.welcome{color:#c6cbd8;font-size:17px;margin-top:4px}
+.draghint{color:#8b93a5;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.timeline{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+img{max-width:100%}
+@media(max-width:900px){
+ nav{left:12px;right:12px;transform:none;justify-content:space-between;padding:7px 7px 7px 16px}
+ #burger{display:block}
+ nav .links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(13,16,26,.97);border:1px solid #ffffff26;border-radius:22px;padding:10px;box-shadow:0 24px 60px #000c}
+ nav.open .links{display:flex}
+ nav .links a{text-align:center;padding:13px;font-size:16px}
+ .hero{padding-top:92px}
+ .badge-stage{height:368px}
+ .lanyard{top:-92px}
+ .strap{height:104px}
+ .idcard{width:178px;padding:11px}
+ .idcard img{height:142px}
+ h1{font-size:clamp(40px,12vw,56px)}
+ .pill{max-width:92vw;font-size:12.5px}
+ .intro{font-size:15.5px}
+ section{padding-top:92px}
+ .wrap{padding:0 16px}
+ .btn{padding:12px 20px}
+ footer a{display:inline-block;margin:0 7px}
+}
 </style></head><body>
-<nav><b>Ayub<span>Mondol</span></b><a data-p="home" class="on">Home</a><a data-p="about">About</a><a data-p="portfolio">Portfolio</a><a data-p="products">Products</a><a data-p="videos">Videos</a><a data-p="blog">Blog</a><a data-p="services">Services</a><a data-p="contact">Contact</a></nav>
+<nav><b>Ayub<span>Mondol</span></b><button id="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><div class="links"><a data-p="home" class="on">Home</a><a data-p="about">About</a><a data-p="portfolio">Portfolio</a><a data-p="products">Products</a><a data-p="videos">Videos</a><a data-p="blog">Blog</a><a data-p="services">Services</a><a data-p="contact">Contact</a></div></nav>
 <div class="wrap">
 <section id="home" class="on hero">
 <div class="badge-stage"><div class="lanyard" id="lanyard"><div class="strap"></div><div class="idcard"><img src="assets/ayub.jpg" alt="Md Ayub Mondol"><b>Md Ayub Mondol</b><small>Graphic Designer and AI Artist</small><div style="font-size:11px;color:#666;margin-top:6px">Dhaka, Bangladesh</div></div></div></div>
 <div class="pill"><span class="dot"></span>Available for freelance and brand work</div>
+<div class="draghint">Drag the ID card</div>
+<p class="welcome">Welcome to my portfolio</p>
 <h1>Md Ayub <span>Mondol</span></h1><div class="role" id="role"></div>
 <p class="intro">Graphic designer and AI artist with 7+ years of experience. Senior Visualizer at Edison Group for Symphony and Helio, building brands, AI visuals, motion graphics and digital products used by people every day.</p>
 <a class="btn p" onclick="go('portfolio')">View My Projects</a><a class="btn g" onclick="go('contact')">Contact Me</a>
@@ -84,7 +122,7 @@ footer a{margin:0 10px;line-height:2.2}footer a:hover{color:#ff7a1a}
 <p>Behance behance.net/mdayubmondol0 · YouTube @AYUBMONDOL · hellomdayub@gmail.com</p><p>© 2026 Md Ayub Mondol. All rights reserved.</p></footer>
 <script>
 const $=id=>document.getElementById(id);
-function go(p){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p==p));scrollTo({top:0,behavior:'smooth'});if(p=='videos')playVideo(vi)}
+function go(p){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p==p));document.querySelector('nav').classList.remove('open');scrollTo({top:0,behavior:'smooth'});if(p=='videos')playVideo(vi)}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
 const roles=['Graphic Designer','AI Artist','Brand Identity Designer','Motion Graphics Designer','Senior Visualizer'];let ri=0,ci=0,del=false;
 setInterval(()=>{let t=roles[ri];ci+=del?-1:1;$('role').textContent=t.slice(0,ci)+(ci<t.length?'|':'');if(ci==t.length){del=true;ci+=8}if(ci<=0){del=false;ri=(ri+1)%roles.length}},90);
